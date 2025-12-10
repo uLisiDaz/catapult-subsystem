@@ -26,4 +26,7 @@ import edu.wpi.first.math.geometry.Translation2d;
 
 public final class RobotMap {
     public final static int PIGEON = 0; // Internal IMU. Will not be used in Extra Programming Projects (Robot)
+
+    public static final int ARM_MOTOR = 1;
+    public static final int RELEASE_MOTOR = 2;
 }
