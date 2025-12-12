@@ -19,6 +19,15 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  */
-
+import edu.wpi.first.wpilibj2.command.Command;
 public class Catapult {
+        public static CatapultSubsystem catapult = new CatapultSubsystem();
+
+        public Catapult(CatapultSubsystem catapult) {
+            this.catapult = catapult;
+        }
+
+    public Command Catapult() {
+        return catapult.runOnce(CatapultSubsystem::transitionToLaunching);
+    }
 }

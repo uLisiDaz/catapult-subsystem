@@ -21,5 +21,6 @@
  */
 
 public class RobotConstants {
-    
+    public static final double LAUNCH_ANGLE = 90;
+    public static final double LAUNCH_SPEED = 90;
 }
