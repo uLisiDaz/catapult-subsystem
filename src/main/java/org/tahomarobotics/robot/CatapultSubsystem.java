@@ -20,7 +20,26 @@
  * THE SOFTWARE.
  */
 
-import edu.wpi.first.wpilibj2.command.Command;
+package org.tahomarobotics.robot;import com.ctre.phoenix6.controls.PositionVoltage;
+import com.ctre.phoenix6.controls.VelocityVoltage;
+import com.ctre.phoenix6.hardware.TalonFX;
+import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
-public class ZeroCatapultCommand extends Command {
+public class CatapultSubsystem extends SubsystemBase {
+     TalonFX armMotor = new TalonFX(RobotMap.ARM_MOTOR);
+     TalonFX releaseMotor = new TalonFX(RobotMap.RELEASE_MOTOR);
+
+     PositionVoltage posControl = new PositionVoltage(0);
+     VelocityVoltage velControl = new VelocityVoltage(0);
+
+    public void transitionToLaunching() {
+        armMotor.setControl(posControl.withPosition(RobotConstants.LAUNCH_ANGLE));
+        releaseMotor.setControl(velControl.withVelocity(RobotConstants.LAUNCH_SPEED));
+    }
+
+    public void setCatapultPosition() {
+        armMotor.setPosition(90);
+    }
+
+
 }

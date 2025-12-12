@@ -20,7 +20,19 @@
  * THE SOFTWARE.
  */
 
-public class RobotConstants {
-    public static final double LAUNCH_ANGLE = 90;
-    public static final double LAUNCH_SPEED = 90;
+package org.tahomarobotics.robot;import edu.wpi.first.wpilibj2.command.Command;
+public class Catapult {
+        public static CatapultSubsystem catapult = new CatapultSubsystem();
+
+        public Catapult(CatapultSubsystem catapult) {
+            this.catapult = catapult;
+        }
+
+    public Catapult() {
+
+    }
+
+    public Command Catapult() {
+        return catapult.runOnce(catapult::transitionToLaunching);
+    }
 }

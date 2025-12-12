@@ -59,10 +59,8 @@ public class OI {
     // -- Bindings --
 
     public void configureControllerBindings() {
-        Command a = Catapult.transitionToLaunching();
 
-
-        controller.a(a);
-        controller.b(b);
+        controller.a().onTrue(a);
+        controller.b().onTrue(b);
     }
 }

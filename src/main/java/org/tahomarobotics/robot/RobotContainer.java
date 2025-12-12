@@ -27,10 +27,12 @@ package org.tahomarobotics.robot;
 public class RobotContainer implements AutoCloseable {
 
     public final OI oi;
+    public static final Catapult catapult = new Catapult();
 
 
     public RobotContainer() {
         oi = new OI(this);
+
     }
 
     @Override
